@@ -36,7 +36,7 @@ jobs:
       - name: Install dependencies
         run: vp install
 
-      - name: Build Cloudflare Worker
+      - name: Build Worker with Void
         run: vp build
 
       - name: Check formatting, linting, and types
@@ -126,7 +126,7 @@ jobs:
 
       - name: Synchronize server-side Sentry DSN
         if: env.SENTRY_DSN != ''
-        run: printf '%s' "$SENTRY_DSN" | vp exec wrangler secret put SENTRY_DSN
+        run: printf '%s' "$SENTRY_DSN" | vp exec void secret put SENTRY_DSN
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

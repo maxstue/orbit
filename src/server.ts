@@ -11,7 +11,7 @@ const applicationHandler = wrapFetchWithSentry({
   },
 })
 
-type RuntimeEnv = Env & { SENTRY_DSN?: string }
+type RuntimeEnv = { SENTRY_DSN?: string }
 
 const sentryHandler = Sentry.withSentry((env: RuntimeEnv) => {
   const dsn = readOptionalSetting(env.SENTRY_DSN)
