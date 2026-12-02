@@ -13,7 +13,9 @@ export default defineConfig({
     // preserve the live value and refuses to deploy after a `void secret put` version.
     // Every deploy re-applies these triggers, so the CI token needs Workers Routes Edit on the zone.
     routes: [{ pattern: 'me.justmax.xyz', custom_domain: true }],
-    workers_dev: false,
+    // Void verifies a new version on workers.dev before it gets traffic. The zone's bot protection
+    // challenges CI probes on the custom domain, and workers.dev bypasses it. Canonical tags point to me.justmax.xyz.
+    workers_dev: true,
     preview_urls: false,
     observability: {
       enabled: true,

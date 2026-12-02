@@ -1,7 +1,8 @@
 import { expect, test } from './coverage-fixture'
 
 const signals = ['home', 'current', 'workbench', 'side-quests', 'comms'] as const
-const socialPreviewUrl = 'https://me.justmax.xyz/social-preview.png'
+const siteOrigin = 'https://me.justmax.xyz'
+const socialPreviewUrl = `${siteOrigin}/social-preview.png`
 
 test('@seo localized routes publish complete canonical, language, and social metadata', async ({
   page,
@@ -15,14 +16,17 @@ test('@seo localized routes publish complete canonical, language, and social met
 
       await expect(page.locator('html')).toHaveAttribute('lang', locale)
       await expect(page.locator('head title')).not.toBeEmpty()
-      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', path)
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        `${siteOrigin}${path}`,
+      )
       await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute(
         'href',
-        signal ? `/en/${signal}` : '/en',
+        `${siteOrigin}${signal ? `/en/${signal}` : '/en'}`,
       )
       await expect(page.locator('link[rel="alternate"][hreflang="de"]')).toHaveAttribute(
         'href',
-        signal ? `/de/${signal}` : '/de',
+        `${siteOrigin}${signal ? `/de/${signal}` : '/de'}`,
       )
       await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
         'content',

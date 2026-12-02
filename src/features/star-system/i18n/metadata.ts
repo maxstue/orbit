@@ -45,10 +45,15 @@ export function getRouteMetadata(locale: Locale, signal?: WorldId) {
       { name: 'twitter:image', content: socialPreviewUrl },
     ],
     links: [
-      { rel: 'canonical', href: path },
-      { rel: 'alternate', hrefLang: 'en', href: getLocalizedPath('en', signal) },
-      { rel: 'alternate', hrefLang: 'de', href: getLocalizedPath('de', signal) },
-      { rel: 'alternate', hrefLang: 'x-default', href: getLocalizedPath('en', signal) },
+      // Absolute URLs, so copies served on other hosts (e.g. workers.dev) still point to the site.
+      { rel: 'canonical', href: `${siteOrigin}${path}` },
+      { rel: 'alternate', hrefLang: 'en', href: `${siteOrigin}${getLocalizedPath('en', signal)}` },
+      { rel: 'alternate', hrefLang: 'de', href: `${siteOrigin}${getLocalizedPath('de', signal)}` },
+      {
+        rel: 'alternate',
+        hrefLang: 'x-default',
+        href: `${siteOrigin}${getLocalizedPath('en', signal)}`,
+      },
     ],
   }
 }
