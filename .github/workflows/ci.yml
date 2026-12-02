@@ -128,13 +128,17 @@ jobs:
       # `vp exec void secret put SENTRY_DSN`. Syncing it here would add an extra Worker version per run.
       - name: Build, upload source maps, and deploy Worker
         # Void probes a freshly uploaded version for only ~7s. When Cloudflare has not propagated it yet,
-        # Void rolls back cleanly and exits non-zero, so one delayed retry covers that case.
+        # Void rolls back cleanly and exits non-zero. Retry once for that readiness failure only;
+        # every other failure (build, auth, routes) fails the job right away.
+        shell: bash
         run: |
-          vp run deploy || {
-            echo "::warning::Void deploy failed, retrying once in 20s"
+          set -o pipefail
+          if ! vp run deploy 2>&1 | tee deploy.log; then
+            grep -q 'did not pass /__void/ready' deploy.log || exit 1
+            echo "::warning::Void readiness check failed, retrying once in 20s"
             sleep 20
             vp run deploy
-          }
+          fi
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
