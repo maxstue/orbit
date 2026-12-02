@@ -1,13 +1,13 @@
 allowBuilds:
   '@sentry/cli': false
+  better-sqlite3: false
   esbuild: true
   lightningcss: true
+  sharp: true
   workerd: true
 
 catalog:
   '@base-ui/react': ^1.9.0
-  '@cloudflare/vite-plugin': 1.70.1
-  '@cloudflare/workers-types': 5.20261125.1
   '@inlang/paraglide-js': ^2.29.3
   '@inlang/plugin-message-format': ^4.6.2
   '@sentry/cloudflare': 11.17.0
@@ -37,7 +37,7 @@ catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
   vite-plugin-istanbul: ^9.0.1
   vite-plus: ^1.8.0
-  wrangler: 4.168.0
+  void: 1.12.2
   zod: ^4.6.7
 
 overrides:

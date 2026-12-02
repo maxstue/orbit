@@ -19,3 +19,8 @@ coverage
 .nyc_output
 .vitest-attachments/
 __screenshots__/
+.void-wrangler.jsonc
+.void
+.cloudflare
+.env.*
+*.tsbuildinfo

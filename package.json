@@ -6,7 +6,6 @@
     "#/*": "./src/*"
   },
   "scripts": {
-    "cf:typegen": "vp exec wrangler types --include-runtime=false",
     "dev": "vp dev --port 5174",
     "generate-routes": "tsr generate",
     "build": "vp build",
@@ -14,7 +13,7 @@
     "format": "vp fmt",
     "lint": "vp lint",
     "preview": "vp preview",
-    "deploy": "vp build && vp exec wrangler deploy --keep-vars",
+    "deploy": "vp exec void deploy --platform cloudflare",
     "test": "vp run test:unit && vp run test:browser",
     "test:browser": "ORBIT_BROWSER_TESTS=true vp test",
     "test:coverage": "vp test --coverage",
@@ -46,8 +45,6 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@cloudflare/vite-plugin": "catalog:",
-    "@cloudflare/workers-types": "catalog:",
     "@inlang/plugin-message-format": "catalog:",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/vite": "catalog:",
@@ -65,7 +62,7 @@
     "vite-plugin-istanbul": "catalog:",
     "vite-plus": "catalog:",
     "vitest-browser-react": "2.3.0",
-    "wrangler": "catalog:"
+    "void": "catalog:"
   },
   "devEngines": {
     "packageManager": {

@@ -1,4 +1,3 @@
-import { cloudflare } from '@cloudflare/vite-plugin'
 import tailwindcss from '@tailwindcss/vite'
 import { paraglideVitePlugin } from '@inlang/paraglide-js'
 import { sentryTanstackStart } from '@sentry/tanstackstart-react/vite'
@@ -7,6 +6,7 @@ import viteReact from '@vitejs/plugin-react'
 import { playwright } from 'vite-plus/test/browser-playwright'
 import { defineConfig, loadEnv } from 'vite-plus'
 import istanbul from 'vite-plugin-istanbul'
+import { voidPlugin } from 'void'
 
 const config = defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
@@ -18,7 +18,8 @@ const config = defineConfig(({ mode }) => {
     build: uploadSourceMaps ? { sourcemap: 'hidden' } : undefined,
     resolve: { tsconfigPaths: true },
     plugins: [
-      ...(mode === 'test' ? [] : [cloudflare({ viteEnvironment: { name: 'ssr' } })]),
+      // Must stay before the TanStack Start plugin.
+      ...(mode === 'test' ? [] : [voidPlugin()]),
       paraglideVitePlugin({
         project: './project.inlang',
         outdir: './src/paraglide',
@@ -57,7 +58,9 @@ const config = defineConfig(({ mode }) => {
             autoInstrumentMiddleware: false,
             tunnelRoute: true,
             release: env.SENTRY_RELEASE ? { name: env.SENTRY_RELEASE } : undefined,
-            sourcemaps: { filesToDeleteAfterUpload: ['dist/**/*.map'] },
+            sourcemaps: {
+              filesToDeleteAfterUpload: ['dist/**/*.map', '.cloudflare/output/**/*.map'],
+            },
             telemetry: false,
           })
         : undefined,
@@ -68,7 +71,9 @@ const config = defineConfig(({ mode }) => {
         'playwright-report/**',
         'src/routeTree.gen.ts',
         'test-results/**',
-        'worker-configuration.d.ts',
+        'void.lock.json',
+        '.void/**',
+        '.cloudflare/**',
       ],
       singleQuote: true,
       semi: false,
@@ -79,7 +84,8 @@ const config = defineConfig(({ mode }) => {
         'playwright-report/**',
         'src/routeTree.gen.ts',
         'test-results/**',
-        'worker-configuration.d.ts',
+        '.void/**',
+        '.cloudflare/**',
       ],
       options: {
         typeAware: true,
