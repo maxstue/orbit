@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test'
 
 import { worlds } from '../data/worlds'
-import { getLocalizedPath, getRouteMetadata, socialPreviewUrl } from './metadata'
+import { getLocalizedPath, getRouteMetadata, siteOrigin, socialPreviewUrl } from './metadata'
 
 describe('localized metadata', () => {
   it.each([
@@ -21,22 +21,22 @@ describe('localized metadata', () => {
 
         expect(metadata.links).toContainEqual({
           rel: 'canonical',
-          href: getLocalizedPath(locale, signal),
+          href: `${siteOrigin}${getLocalizedPath(locale, signal)}`,
         })
         expect(metadata.links).toContainEqual({
           rel: 'alternate',
           hrefLang: 'en',
-          href: getLocalizedPath('en', signal),
+          href: `${siteOrigin}${getLocalizedPath('en', signal)}`,
         })
         expect(metadata.links).toContainEqual({
           rel: 'alternate',
           hrefLang: 'de',
-          href: getLocalizedPath('de', signal),
+          href: `${siteOrigin}${getLocalizedPath('de', signal)}`,
         })
         expect(metadata.links).toContainEqual({
           rel: 'alternate',
           hrefLang: 'x-default',
-          href: getLocalizedPath('en', signal),
+          href: `${siteOrigin}${getLocalizedPath('en', signal)}`,
         })
       }
     },
