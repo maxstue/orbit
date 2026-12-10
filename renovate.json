@@ -17,7 +17,7 @@
   "schedule": ["before 8am every weekday"],
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 8am every weekday"],
+    "schedule": ["before 8am on the first day of the month"],
     "commitMessageAction": "refresh",
     "automerge": true,
     "automergeType": "pr"
